@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awa Cisse — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F8F5EE; --paper-alt:#EFE9D9; --card:#FDFCF8;
+    --ink:#221D19; --ink-soft:#5C554D;
+    --bordeaux:#7A2E3A; --bordeaux-dark:#521F27;
+    --line:rgba(34,29,25,0.15);
+    --font-display:'Fraunces', serif; --font-body:'Source Serif 4', serif; --font-mono:'IBM Plex Mono', monospace;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--bordeaux); color:var(--paper);}
+
+  /* NAV */
+  header.site-nav{position:sticky; top:0; z-index:100; background:rgba(248,245,238,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:var(--maxw); margin:0 auto;}
+  .brand{font-family:var(--font-display); font-weight:600; font-size:1.15rem; letter-spacing:0.01em; text-decoration:none;}
+  nav.links{position:relative;}
+  nav.links ul{display:flex; gap:2px; list-style:none; margin:0; padding:0;}
+  nav.links a{display:inline-block; text-decoration:none; font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); padding:8px 14px; transition:color 0.2s ease;}
+  nav.links a:hover, nav.links a.active{color:var(--bordeaux);}
+  .nav-ribbon{position:absolute; bottom:-1px; left:0; height:2px; background:var(--bordeaux); width:0; transform:translateX(0); transition:width 0.35s cubic-bezier(.65,0,.35,1), transform 0.35s cubic-bezier(.65,0,.35,1);}
+  .nav-ribbon::after{content:""; position:absolute; right:6px; top:2px; width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:6px solid var(--bordeaux);}
+  .menu-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-toggle span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;}
+  @media (max-width:760px){
+    nav.links{position:fixed; top:60px; left:0; right:0; bottom:0; background:var(--paper); border-top:1px solid var(--line); transform:translateY(-110%); transition:transform 0.3s ease; padding:10px 0;}
+    nav.links.open{transform:translateY(0);}
+    nav.links ul{flex-direction:column; padding:10px 28px;}
+    nav.links a{padding:16px 0; border-bottom:1px solid var(--line); font-size:0.9rem;}
+    .nav-ribbon{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* SECTIONS */
+  section{padding:96px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h1,h2,h3{font-family:var(--font-display); font-weight:600; margin:0 0 0.4em 0;}
+  h1{font-size:clamp(2.4rem,5vw,3.6rem); line-height:1.05;}
+  h2{font-size:clamp(1.9rem,3.4vw,2.6rem); line-height:1.1;}
+  h3{font-size:1.25rem; line-height:1.3;}
+  .section-intro{max-width:640px; color:var(--ink-soft); margin-bottom:56px;}
+
+  /* HERO */
+  #about{padding-top:64px;}
+  .hero{display:grid; grid-template-columns:1.3fr 0.9fr; gap:56px; align-items:center;}
+  .hero-photo{aspect-ratio:4/5; border-radius:2px; background:linear-gradient(160deg,var(--bordeaux) 0%,var(--bordeaux-dark) 100%); position:relative; overflow:hidden; box-shadow:10px 10px 0 var(--paper-alt), 10px 10px 0 1px var(--line);}
+  .hero-photo img{width:100%; height:100%; object-fit:cover; object-position:center; display:block;}
+  .hero-text p{color:#3A342E; font-size:0.95rem; margin:1em 0;}
+  .hero-text p a, .news-item p a{color:var(--bordeaux); text-decoration:underline; text-decoration-color:rgba(122,46,58,0.35); text-underline-offset:2px; transition:text-decoration-color 0.2s ease;}
+  .hero-text p a:hover, .news-item p a:hover{text-decoration-color:var(--bordeaux);}
+  .hero-actions{display:flex; gap:14px; margin-top:28px; flex-wrap:wrap;}
+  .btn{font-family:var(--font-mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; text-decoration:none; padding:12px 22px; border:1px solid var(--ink); border-radius:2px; transition:all 0.2s ease; display:inline-block;}
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--bordeaux); border-color:var(--bordeaux);}
+  .btn-ghost{border-color:var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr; gap:36px;}
+    .hero-photo{order:-1; max-width:260px;}
+  }
+
+  /* NEWS */
+  .news-list{list-style:none; margin:0; padding:0; max-width:720px;}
+  .news-list li{display:grid; grid-template-columns:110px 1fr; gap:20px; padding:16px 0; border-bottom:1px dashed var(--line);}
+  .news-list li:first-child{padding-top:0;}
+  .news-date{font-family:var(--font-mono); font-size:0.78rem; color:var(--bordeaux); padding-top:2px;}
+  .news-item p{margin:0; color:var(--ink-soft);}
+
+  /* RESEARCH CARDS */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:2px; padding:26px; display:flex; flex-direction:column; gap:12px; position:relative; transition:transform 0.25s ease, box-shadow 0.25s ease;}
+  .card::before{content:""; position:absolute; top:14px; left:14px; width:9px; height:9px; border-radius:50%; background:var(--paper); border:1px solid var(--line);}
+  .card:hover{transform:translateY(-4px); box-shadow:0 14px 24px -14px rgba(34,29,25,0.25);}
+  .card-tag{font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--bordeaux); margin-left:22px;}
+  .card h3{margin-top:2px;}
+  .card p{color:var(--ink-soft); font-size:0.94rem; margin:0; flex-grow:1;}
+  .card-link{font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; text-decoration:none; color:var(--ink); border-top:1px solid var(--line); padding-top:12px; margin-top:auto;}
+  a.card-link:hover{color:var(--bordeaux);}
+
+  /* FRENCH COMPS */
+  .comps-feature{display:grid; grid-template-columns:0.8fr 1.4fr; gap:36px; align-items:center; background:var(--card); border:1px solid var(--line); padding:34px; position:relative;}
+  .comps-feature::before{content:"Comps"; position:absolute; top:0; right:28px; background:var(--bordeaux); color:var(--paper); font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; padding:6px 14px; border-radius:0 0 4px 4px;}
+  .comps-img img{width:100%; height:auto; display:block; border-radius:2px; box-shadow:6px 6px 0 var(--paper-alt), 6px 6px 0 1px var(--line);}
+  .comps-sub{font-family:var(--font-mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--bordeaux); margin-bottom:12px;}
+  .comps-feature p{color:#3A342E; font-size:0.95rem; margin:0 0 16px;}
+  @media (max-width:700px){.comps-feature{grid-template-columns:1fr;} .comps-feature::before{position:static; display:inline-block; margin-bottom:14px;}}
+
+  /* FOOTER */
+  footer{padding:56px 0; text-align:center;}
+  footer .contact-links{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;}
+  footer a{font-family:var(--font-mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent;}
+  footer a:hover{color:var(--bordeaux); border-color:var(--bordeaux);}
+  footer .fine{font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-soft); opacity:0.7;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="#about">Awa Cisse</a>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links">
+      <ul>
+        <li><a href="#about" data-nav>About</a></li>
+        <li><a href="#research" data-nav>Research</a></li>
+        <li><a href="#french-comps" data-nav>French Comps</a></li>
+      </ul>
+      <span class="nav-ribbon"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Hello!</h1>
+          <p>Welcome to my site. My name is Awa Cisse :)</p>
+          <p>My research interests lie at the intersection of Medical and Assistive Robotics, Human-Robot Interaction, and Social Robotics.</p>
+          <p>I have research experience across robotics and machine learning — from running human-subject studies with Misty robots to assembling and programming autonomous systems such as F1tenth and Turtlebot4 from the ground up.</p>
+          <p>I'm a senior double majoring in Computer Science and French at Carleton College, where I got my start in research through the <a href="https://www.carleton.edu/focus/about/" target="_blank" rel="noopener">FOCUS program</a>. Since then I've worked with Dr. <a href="https://sarahsebo.com" target="_blank" rel="noopener">Sarah Sebo</a> at the University of Chicago, Dr. <a href="https://scholar.google.com/citations?hl=en&user=hwrwDIkAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">Matthieu Kowalski</a> at INRIA, and Dr. <a href="https://www.cs.carleton.edu/faculty/tamert/" target="_blank" rel="noopener">Tanya Amert</a> at Carleton.</p>
+          <p>I'm currently applying to CS PhD programs in HRI and social robotics Fall '27.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="Awa%20Cisse%20CV%202026.pdf" target="_blank" rel="noopener">CV</a>
+            <a class="btn btn-ghost" href="mailto:cissea@carleton.edu">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-photo"><img src="IMG_0364_website.jpg" alt="Portrait of Awa Cisse"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="wrap">
+      <h2>News</h2>
+      <ul class="news-list reveal">
+        <li>
+          <div class="news-date">Fall '26</div>
+          <div class="news-item"><p>Finished my French comps: a 25-page paper on Alexis Michalik's play <em>Passeport</em> 🎭</p></div>
+        </li>
+        <li>
+          <div class="news-date">Jun–Aug '26</div>
+          <div class="news-item"><p>Wrapped up a 10-week research internship at the <a href="https://hri.cs.uchicago.edu" target="_blank" rel="noopener">SEBO Lab</a> at UChicago with PI <a href="https://sarahsebo.com" target="_blank" rel="noopener">Sarah Sebo</a> and postdoc <a href="https://www.gemcodigital.com" target="_blank" rel="noopener">Tess Flanagan</a> 🤖</p></div>
+        </li>
+        <li>
+          <div class="news-date">May '26</div>
+          <div class="news-item"><p>Selected for Carleton's chapter of Mortar Board, a national honor society recognizing scholarship, leadership, and service 🎓</p></div>
+        </li>
+        <li>
+          <div class="news-date">Apr '26</div>
+          <div class="news-item"><p>Started working as a Certified Nursing Assistant, gaining hands-on experience in patient care 🎉</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+      <p class="section-intro">Research internships and final projects</p>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="card-tag">Research Internship · UChicago · Jun–Aug 2026</div>
+          <h3>Human-Robot Interaction with Misty Robots</h3>
+          <p>Ran subject studies at the SEBO Lab examining how children establish trust with Misty robots through long-term interactions.</p>
+          <span class="card-link">Paper in progress</span>
+        </div>
+        <div class="card reveal">
+          <div class="card-tag">Course Project · Carleton College · Spring 2026</div>
+          <h3>Human Following Robot</h3>
+          <p>A TurtleBot 4 that detects and follows the first person it sees, built with YOLOv26 and ROS 2 Jazzy. We also explored what limits its accuracy in dynamic environments.</p>
+          <a class="card-link" href="Robotics-Paper.pdf" target="_blank" rel="noopener">Read the paper →</a>
+        </div>
+        <div class="card reveal">
+          <div class="card-tag">Research Internship · INRIA, Paris · 2024</div>
+          <h3>Minority Musical Instrument Detection with Machine Learning</h3>
+          <p>Evaluated how well a hierarchical deep learning model for minority instrument detection generalizes across datasets, and wrote up the findings as a paper.</p>
+          <div class="card-link" style="display:flex; gap:18px; flex-wrap:wrap;">
+            <a href="Cross-Dataset-Paper.pdf" target="_blank" rel="noopener" style="text-decoration:none;">Read the paper →</a>
+            <a href="Cross-Dataset-Poster.pptx.pdf" target="_blank" rel="noopener" style="text-decoration:none;">View poster →</a> </div>
+        </div>
+        <div class="card reveal">
+          <div class="card-tag">Research Internship · Carleton College · Jun–Aug 2024</div>
+          <h3>1/10th Scale Autonomous Vehicle</h3>
+          <p>Assembled, set up, and programmed an F1TENTH robot for autonomous racing research, then presented the work at a poster session.</p>
+          <a class="card-link" href="F1tenth-Poster.pptx.pdf" target="_blank" rel="noopener">View poster →</a>
+        </div>
+        <div class="card reveal">
+          <div class="card-tag">FOCUS Program · Carleton College · 2023–2025</div>
+          <h3>Exploring Bird Species Presence and Daily Fluctuation in Northfield</h3>
+          <p>Part of Carleton's FOCUS research program: collected, analyzed, and presented data on bird species in Northfield, ending in a poster presentation.</p>
+          <a class="card-link" href="Focus-poster.pdf" target="_blank" rel="noopener">View poster →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRENCH COMPS -->
+  <section id="french-comps">
+    <div class="wrap">
+      <h2>French Comps</h2>
+      <p class="section-intro">My senior comprehensive project: a 25-page paper on Alexis Michalik's play <em>Passeport</em>.</p>
+      <div class="comps-feature reveal">
+        <div class="comps-img"><img src="passeport_img.jpg" alt="Passeport"></div>
+        <div>
+          <h3>«&nbsp;I will write your story. Like Shakespeare&nbsp;!&nbsp;»&nbsp;: La littérature dans la construction de l'identité</h3>
+          <div class="comps-sub">Passeport (2024)</div>
+          <p>I analyze Alexis Michalik’s play Passeport to examine how literature functions as a source or resource in shaping identity and understanding migration, and how the play itself serves as a resource for the public to understand the complexities of identity and migration in France.</p>
+          <a class="card-link" href="COMPS-ESSAI.pdf" target="_blank" rel="noopener" style="border-top:none; padding-top:0;">Read the full paper →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="contact-links">
+      <a href="mailto:cissea@carleton.edu">Email</a>
+      <a href="https://github.com/awaseedia" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/awascisse/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="fine">Built with care, edited by hand. © 2026 Awa Cisse.</div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('nav.links');
+  toggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const ribbon = document.querySelector('.nav-ribbon');
+  const navUl = document.querySelector('nav.links ul');
+  const navItems = document.querySelectorAll('nav.links a[data-nav]');
+  function moveRibbon(link){
+    if(window.innerWidth <= 760 || !link) return;
+    const l = link.getBoundingClientRect(), p = navUl.getBoundingClientRect();
+    ribbon.style.width = l.width + 'px';
+    ribbon.style.transform = `translateX(${l.left - p.left}px)`;
+  }
+  const sectionToLink = {};
+  navItems.forEach(a => sectionToLink[a.getAttribute('href').slice(1)] = a);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        const link = sectionToLink[id] || (id === 'news' ? sectionToLink['about'] : null);
+        if(link){
+          navItems.forEach(a => a.classList.remove('active'));
+          link.classList.add('active');
+          moveRibbon(link);
+        }
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => observer.observe(s));
+  window.addEventListener('resize', () => moveRibbon(document.querySelector('nav.links a.active')));
+  window.addEventListener('load', () => moveRibbon(sectionToLink['about']));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
